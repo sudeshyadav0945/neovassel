@@ -173,7 +173,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 </section>
 
 <section class="view" id="v-partner" data-t="Custom orders" hidden>
-<style>form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:820px}label{font-weight:600;display:grid;gap:6px;align-content:start}input,select,textarea{font:16px Figtree,sans-serif;width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.full{grid-column:1/-1}.out{max-width:820px;border:2px solid var(--link);border-radius:12px;padding:20px;margin-top:24px}.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Figtree,sans-serif}</style>
+<style>.combo{position:relative;display:block}.combo input{padding-right:44px}.combo::after{content:"";position:absolute;right:18px;top:20px;width:9px;height:9px;border:solid var(--deep);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);pointer-events:none}.combo ul{position:absolute;z-index:4;top:calc(100% + 4px);left:0;right:0;max-height:264px;overflow:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;background:#fff;border:2px solid var(--brand);border-radius:12px;box-shadow:0 10px 28px rgba(44,39,64,.16)}.combo li{padding:11px 12px;border-radius:8px;font-weight:400;cursor:pointer}.combo li[aria-selected=true]{background:var(--tint);color:var(--deep);font-weight:600}.combo li.none{color:var(--soft);cursor:default}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:820px}label{font-weight:600;display:grid;gap:6px;align-content:start}input,select,textarea{font:16px Figtree,sans-serif;width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.full{grid-column:1/-1}.out{max-width:820px;border:2px solid var(--link);border-radius:12px;padding:20px;margin-top:24px}.out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Figtree,sans-serif}</style>
 <div class="band plum split"><div><h1>Your name and logo on every cup</h1><p>Choose the product, tell us the quantity and describe your design. Production has not started yet, so early customers help decide sizes and print.</p></div><figure><img src="img/your-brand-plate.jpg" width="1152" height="864" alt="Two paper cups and a paper bottle with placeholder text reading your logo and your brand name, beside a plain white paper plate"><figcaption>Where your logo and brand name go. Concept image.</figcaption></figure></div>
 <div class="band"><h2>Tell us what you want made</h2><form id="pf" data-s="Quote request from neovassel.com">
 <label for="p-company">Company name<input id="p-company" name="Company" required autocomplete="organization"></label>
@@ -181,10 +181,11 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <label for="p-industry">Industry<select id="p-industry" name="Industry"><option>Drinks</option><option>Cosmetics and personal care</option><option>Café or restaurant</option><option>Hotel or catering</option><option>Distributor</option><option>Other</option></select></label>
 <label for="p-interest">Interested in<select id="p-interest" name="Interest"><option>Paper cups</option><option>Fold-top cups</option><option>Paper plates</option><option>Paper bottle trial</option><option>Private label</option><option>Cups with collection</option><option>Regional distribution</option></select></label>
 <label for="p-volume">Expected monthly volume<input id="p-volume" name="Volume" placeholder="e.g. 10,000 cups"></label>
-<label for="p-region">City and country<input id="p-region" name="Region" required></label>
+<label for="p-city">City<input id="p-city" name="City" required autocomplete="address-level2"></label>
+<div style="display:grid;gap:6px;align-content:start"><label for="p-country">Country</label><span class="combo"><input id="p-country" name="Country" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="p-clist" placeholder="Select or type to search"><ul id="p-clist" role="listbox" aria-label="Countries" hidden></ul></span></div>
 <label for="p-brand">Brand name to print<input id="p-brand" name="Brand name"></label>
 <label for="p-design">Design or colours<input id="p-design" name="Design" placeholder="e.g. purple logo on white"></label>
-<div class="full"><button class="btn">Get a quote</button><p class="small" style="margin:14px 0 0">We use your details only to answer this enquiry. The form is delivered to our email by FormSubmit.</p></div></form><div class="out" id="pf-out" role="status" hidden></div></div>
+<div class="full"><button class="btn">Get a quote</button></div></form><div class="out" id="pf-out" role="status" hidden></div></div>
 </section>
 
 <section class="view" id="v-contact" data-t="Contact" hidden>
@@ -193,10 +194,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <label for="c-name">Your name<input id="c-name" name="Name" required autocomplete="name"></label>
 <label for="c-company">Company<input id="c-company" name="Company" autocomplete="organization"></label>
 <label for="c-email">Email<input id="c-email" name="Email" type="email" required autocomplete="email"></label>
-<label for="c-country">Country<input id="c-country" name="Country" required autocomplete="country-name"></label>
+<div style="display:grid;gap:6px;align-content:start"><label for="c-country">Country</label><span class="combo"><input id="c-country" name="Country" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="c-clist" placeholder="Select or type to search"><ul id="c-clist" role="listbox" aria-label="Countries" hidden></ul></span></div>
 <label for="c-type" class="full">What is it about?<select id="c-type" name="Topic"><option>Supplying plastic or paper scrap</option><option>Buying recycled material</option><option>Cups and plates</option><option>Paper bottle sample</option><option>Something else</option></select></label>
 <label for="c-msg" class="full">Message<textarea id="c-msg" name="Message" rows="5" required></textarea></label>
-<div class="full"><button class="btn">Send message</button><p class="small" style="margin:14px 0 0">We use your details only to answer this enquiry. The form is delivered to our email by FormSubmit.</p></div></form><div class="out" id="cf-out" role="status" hidden></div></div>
+<div class="full"><button class="btn">Send message</button></div></form><div class="out" id="cf-out" role="status" hidden></div></div>
 <div class="band kraft"><div class="cols"><div><h3>Location</h3><p>Planned unit: IMT Bawal (Industrial Model Township), Rewari, Haryana 123501, India</p></div><div><h3>Phone and WhatsApp</h3><p><a href="tel:+917982971470">+91 79829 71470</a></p><p><a class="btn" href="https://wa.me/917982971470" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div><div><h3>Email</h3><p><a href="mailto:hello@neovassel.com">hello@neovassel.com</a></p></div></div></div>
 </section>
 </main>
@@ -204,8 +205,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <footer class="band plum"><div class="cols"><div><h3>NeoVassel</h3><p>Recycling and paper packaging, from Haryana, India.</p><p>Phone and WhatsApp<br><a href="tel:+917982971470">+91 79829 71470</a></p><p>Email<br><a href="mailto:hello@neovassel.com">hello@neovassel.com</a></p></div><div><a href="#recycling">Recycling</a><a href="#products">Products</a><a href="#process">How it works</a><a href="#industries">Industries</a></div><div><a href="#sustainability">Sustainability</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div><p class="small" style="margin-top:28px">Company registration in preparation. Products shown are illustrations of planned items.</p></footer>
 <script>
 {
-// Enquiries on neovassel.com are emailed to us through FormSubmit. Anywhere else, visitors use WhatsApp or their own email app.
-const FORM_URL=/(^|\.)neovassel\.com$/.test(location.hostname)?'https://formsubmit.co/ajax/hello@neovassel.com':'';
+// Set this to a form service address to email every enquiry automatically. Empty: visitors choose WhatsApp or their own email app.
+const FORM_URL='';
 const nav=document.getElementById('nav'),menu=document.getElementById('menu'),views=[...document.querySelectorAll('.view')];
 const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
 const show=first=>{const id=location.hash.slice(1),v=document.getElementById('v-'+id)||views[0];
@@ -231,6 +232,23 @@ for(const f of document.querySelectorAll('form'))f.addEventListener('submit',asy
  // After the visitor opens WhatsApp or email, clear the form for the next enquiry.
  for(const l of [a,m])l.addEventListener('click',()=>setTimeout(()=>{if(!pre.isConnected)return;f.reset();pre.remove();r.replaceChildren(l);l.className='btn alt';l.textContent=l===a?'Open WhatsApp again':'Open email again';
   p.textContent='Thank you. Press Send in '+(l===a?'WhatsApp':'your email app')+' to finish. The form is now clear for a new enquiry.';out.scrollIntoView({block:'nearest'})},800));out.scrollIntoView({block:'nearest'})});
+}
+{
+// Country boxes: tap to see the list, or type to search it.
+const names=new Intl.DisplayNames(['en'],{type:'region'}),first=['IN','GB','US','AE'],codes='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA UY UZ VU VA VE VN YE ZM ZW'.split(' ');
+const also={GB:'uk england scotland wales britain',US:'usa america',AE:'uae dubai',IN:'bharat',CI:'ivory coast',CZ:'czechia',TR:'turkey',NL:'holland',MM:'burma',SZ:'swaziland'};
+const nice=c=>c==='HK'?'Hong Kong':c==='MO'?'Macao':names.of(c),plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const all=[...first.map(c=>[nice(c),c]),...codes.map(c=>[nice(c),c]).sort((a,b)=>a[0].localeCompare(b[0],'en'))].map(([n,c])=>({n,k:plain(n)+' '+(also[c]||'')}));
+for(const i of document.querySelectorAll('.combo input')){const u=i.parentNode.querySelector('ul');let at=-1,hits=[];
+ const mark=k=>{at=k;[...u.children].forEach((l,x)=>l.setAttribute('aria-selected',x===k));const l=u.children[k];if(l&&k>-1){i.setAttribute('aria-activedescendant',l.id);l.scrollIntoView({block:'nearest'})}else i.removeAttribute('aria-activedescendant')};
+ const shut=()=>{u.hidden=true;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')};
+ const pick=c=>{i.value=c.n;shut()};
+ const open=q=>{q=plain(q.trim());hits=q?all.filter(c=>c.k.split(' ').some((_,x,w)=>w.slice(x).join(' ').startsWith(q))):all;
+  u.replaceChildren(...(hits.length?hits.map((c,x)=>{const l=document.createElement('li');l.id=u.id+x;l.setAttribute('role','option');l.textContent=c.n;l.addEventListener('mousedown',e=>e.preventDefault());l.addEventListener('click',e=>{e.preventDefault();pick(c)});return l}):[Object.assign(document.createElement('li'),{className:'none',textContent:'No match. You can still type it in.'})]));
+  u.hidden=false;i.setAttribute('aria-expanded','true');mark(q&&hits.length?0:-1);if(!q)u.scrollTop=0};
+ i.addEventListener('focus',()=>open(''));i.addEventListener('click',()=>{if(u.hidden)open('')});i.addEventListener('input',()=>open(i.value));i.addEventListener('blur',()=>setTimeout(shut,120));
+ u.addEventListener('mousedown',e=>e.preventDefault());
+ i.addEventListener('keydown',e=>{if(e.key==='Escape'&&!u.hidden){shut();e.stopPropagation()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();if(u.hidden)open('');if(hits.length)mark((at+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length)}else if(e.key==='Enter'&&!u.hidden&&at>-1&&hits[at]){e.preventDefault();pick(hits[at])}})}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
