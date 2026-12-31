@@ -184,7 +184,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <label for="p-region">City and country<input id="p-region" name="Region" required></label>
 <label for="p-brand">Brand name to print<input id="p-brand" name="Brand name"></label>
 <label for="p-design">Design or colours<input id="p-design" name="Design" placeholder="e.g. purple logo on white"></label>
-<div class="full"><button class="btn">Get a quote</button></div></form><div class="out" id="pf-out" role="status" hidden></div></div>
+<div class="full"><button class="btn">Get a quote</button><p class="small" style="margin:14px 0 0">We use your details only to answer this enquiry. The form is delivered to our email by FormSubmit.</p></div></form><div class="out" id="pf-out" role="status" hidden></div></div>
 </section>
 
 <section class="view" id="v-contact" data-t="Contact" hidden>
@@ -196,7 +196,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <label for="c-country">Country<input id="c-country" name="Country" required autocomplete="country-name"></label>
 <label for="c-type" class="full">What is it about?<select id="c-type" name="Topic"><option>Supplying plastic or paper scrap</option><option>Buying recycled material</option><option>Cups and plates</option><option>Paper bottle sample</option><option>Something else</option></select></label>
 <label for="c-msg" class="full">Message<textarea id="c-msg" name="Message" rows="5" required></textarea></label>
-<div class="full"><button class="btn">Prepare message</button></div></form><div class="out" id="cf-out" role="status" hidden></div></div>
+<div class="full"><button class="btn">Send message</button><p class="small" style="margin:14px 0 0">We use your details only to answer this enquiry. The form is delivered to our email by FormSubmit.</p></div></form><div class="out" id="cf-out" role="status" hidden></div></div>
 <div class="band kraft"><div class="cols"><div><h3>Location</h3><p>Planned unit: IMT Bawal (Industrial Model Township), Rewari, Haryana 123501, India</p></div><div><h3>Phone and WhatsApp</h3><p><a href="tel:+917982971470">+91 79829 71470</a></p><p><a class="btn" href="https://wa.me/917982971470" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div><div><h3>Email</h3><p><a href="mailto:hello@neovassel.com">hello@neovassel.com</a></p></div></div></div>
 </section>
 </main>
@@ -204,8 +204,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <footer class="band plum"><div class="cols"><div><h3>NeoVassel</h3><p>Recycling and paper packaging, from Haryana, India.</p><p>Phone and WhatsApp<br><a href="tel:+917982971470">+91 79829 71470</a></p><p>Email<br><a href="mailto:hello@neovassel.com">hello@neovassel.com</a></p></div><div><a href="#recycling">Recycling</a><a href="#products">Products</a><a href="#process">How it works</a><a href="#industries">Industries</a></div><div><a href="#sustainability">Sustainability</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div></div><p class="small" style="margin-top:28px">Company registration in preparation. Products shown are illustrations of planned items.</p></footer>
 <script>
 {
-// Set this to a form service address when the site goes live on its own domain.
-const FORM_URL='';
+// Enquiries on neovassel.com are emailed to us through FormSubmit. Anywhere else, visitors use WhatsApp or their own email app.
+const FORM_URL=/(^|\.)neovassel\.com$/.test(location.hostname)?'https://formsubmit.co/ajax/hello@neovassel.com':'';
 const nav=document.getElementById('nav'),menu=document.getElementById('menu'),views=[...document.querySelectorAll('.view')];
 const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
 const show=first=>{const id=location.hash.slice(1),v=document.getElementById('v-'+id)||views[0];
@@ -218,11 +218,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 for(const f of document.querySelectorAll('form'))f.addEventListener('submit',async e=>{e.preventDefault();
  const out=document.getElementById(f.id+'-out'),data=new FormData(f),text=f.dataset.s+'\n'+[...data].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
  const p=document.createElement('p');out.replaceChildren(p);out.hidden=false;
- if(FORM_URL){p.textContent='Sending…';try{const r=await fetch(FORM_URL,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0;p.textContent='Thank you. Your message has been sent.';f.reset()}catch{p.textContent='That did not send. Please check your connection and try again.'}return}
- // No form service yet: hand the finished message to WhatsApp.
+ const wa='https://wa.me/917982971470?text='+encodeURIComponent(text),b=f.querySelector('button');
+ if(FORM_URL){p.textContent='Sending…';b.disabled=true;let sent=false;data.append('_subject',f.dataset.s);data.append('_template','table');data.append('_replyto',data.get('Email'));
+  try{const r=await fetch(FORM_URL,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)}),j=await r.json();sent=r.ok&&String(j.success)==='true'}catch{}
+  b.disabled=false;
+  if(sent){f.reset();p.textContent='Thank you. We have your enquiry and will reply by email. For a quicker chat, send it on WhatsApp too.';const w=document.createElement('a');w.className='btn';w.target='_blank';w.rel='noopener';w.textContent='Send on WhatsApp';w.href=wa;out.append(w);out.scrollIntoView({block:'nearest'});return}}
+ // If that did not go through, let the visitor send it by WhatsApp or email.
  p.textContent='One last step: choose WhatsApp or email to send your message to us.';
  const pre=document.createElement('pre'),a=document.createElement('a');pre.textContent=text;
- a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Send on WhatsApp';const m=document.createElement('a'),r=document.createElement('div');r.className='row';m.className='btn alt';m.textContent='Send by email';m.href='mailto:hello@neovassel.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));a.href='https://wa.me/917982971470?text='+encodeURIComponent(text);
+ a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Send on WhatsApp';const m=document.createElement('a'),r=document.createElement('div');r.className='row';m.className='btn alt';m.textContent='Send by email';m.href='mailto:hello@neovassel.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));a.href=wa;
  r.append(a,m);out.append(pre,r);
  // After the visitor opens WhatsApp or email, clear the form for the next enquiry.
  for(const l of [a,m])l.addEventListener('click',()=>setTimeout(()=>{if(!pre.isConnected)return;f.reset();pre.remove();r.replaceChildren(l);l.className='btn alt';l.textContent=l===a?'Open WhatsApp again':'Open email again';
