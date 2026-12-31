@@ -230,7 +230,7 @@ for(const f of document.querySelectorAll('form'))f.addEventListener('submit',asy
  a.className='btn';a.target='_blank';a.rel='noopener';a.textContent='Send on WhatsApp';const m=document.createElement('a'),r=document.createElement('div');r.className='row';m.className='btn alt';m.textContent='Send by email';m.href='mailto:hello@neovassel.com?subject='+encodeURIComponent(f.dataset.s)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));a.href=wa;
  r.append(a,m);out.append(pre,r);
  // After the visitor opens WhatsApp or email, clear the form for the next enquiry.
- for(const l of [a,m])l.addEventListener('click',()=>setTimeout(()=>{if(!pre.isConnected)return;f.reset();pre.remove();r.replaceChildren(l);l.className='btn alt';l.textContent=l===a?'Open WhatsApp again':'Open email again';
+ for(const l of [a,m])l.addEventListener('click',()=>setTimeout(()=>{if(!pre.isConnected)return;f.reset();pre.remove();r.replaceChildren(l);l.className='btn alt';l.textContent=l===a?'Open WhatsApp chat':'Write another email';l.href=l===a?'https://wa.me/917982971470':'mailto:hello@neovassel.com';
   p.textContent='Thank you. Press Send in '+(l===a?'WhatsApp':'your email app')+' to finish. The form is now clear for a new enquiry.';out.scrollIntoView({block:'nearest'})},800));out.scrollIntoView({block:'nearest'})});
 }
 {
